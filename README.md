@@ -157,5 +157,5 @@ Il progetto è rivolto a:
 - studenti;
 - appassionati di spazio.
 
-Il contesto principale è la navigazione web, che consente di esplorare contemporaneamente archivio e rete di connessioni. Il sito è responsive: su mobile l'elenco dei tag si sposta in basso e l'anteprima del progetto compare in un pannello dal fondo dello schermo.
+Il contesto principale è la navigazione web, che consente di esplorare contemporaneamente archivio e rete di connessioni.
 L'esperienza è pensata come esplorazione libera e come strumento per favorire la scoperta di relazioni tra contenuti appartenenti allo stesso ecosistema informativo.
