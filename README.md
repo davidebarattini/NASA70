@@ -2,7 +2,7 @@
 Corso d’interaction design, CV429.01  
 Docenti: A. Gysin, G. Profeta  
 
-Progetto 1: NASA 70 Archive
+Progetto 2: NASA 70 Archive
 
 # NASA 70
 Autore: Davide Barattini \
@@ -24,103 +24,133 @@ La modalità Connessioni si ispira ai sistemi di network visualization, vista in
 
 ## Design dell’interfaccia e modalità di interazione
 [<img src="doc/Video.gif" width="500" alt="Video Schermata">]()\
-L'esperienza è suddivisa in due modalità principali.
-### Archivio
-La prima schermata presenta tutti i progetti sotto forma di archivio consultabile.
-Ogni progetto include:
-immagine di anteprima, titolo, autore, anno di pubblicazione, descrizione
-L'utente può ordinare e cercare i progetti per individuare rapidamente contenuti di interesse.\
+L'esperienza è composta da una Home e da due modalità di navigazione, Connections e Project List, sempre raggiungibili dalla barra di navigazione in alto presente in tutte le pagine.
 
-[<img src="doc/Project_List.png" width="500" alt="Lista Progetti">]()
+### Home
+[<img src="doc/Home.png" width="500" alt="Home">]()\
+La Home presenta il tema del progetto con un breve testo introduttivo e, a fianco, una versione ridotta della rete dei progetti. In questa fase la rete è decorativa: i pianeti sono isolati e non reagiscono a hover o clic.
+Cliccando su "Show Connections" la pagina non viene ricaricata: prima si accendono i collegamenti tra i progetti, poi lo stesso riquadro si ingrandisce fino a diventare la vista Connections, che diventa interattiva. In questo modo l'utente capisce che la rete vista in Home e quella esplorabile sono la stessa cosa. Il tasto "indietro" del browser riporta alla Home con la transizione inversa.
 
 ### Connessioni
-La seconda modalità di navigazione permette di visualizzare i progetti attraverso una mappa relazionale.
-Ogni progetto viene rappresentato da un cerchio. La dimensione del cerchio varia in base alla quantità di tag che quel progetto ha in comune con gli altri: più un progetto condivide tag con il resto dell’archivio, più viene rappresentato in modo visivamente rilevante.
-La disposizione dei cerchi non è casuale: i progetti con più tag in comune tendono ad avvicinarsi tra loro, creando gruppi tematici. In questo modo l’utente può individuare rapidamente quali progetti sono più collegati, quali temi ricorrono con maggiore frequenza e quali contenuti occupano una posizione più centrale all’interno dell’archivio.
-In basso troviamo i 10 tag più utilizzati, che una volta cliccato su uno di esso, quesat lista si aggiorna mostrando,a loro volta, i 10 tag piu utilizzati di quei progetti selezionati.
-Questa visualizzazione trasforma l’archivio in una rete esplorabile, dove la relazione tra i progetti diventa parte dell’esperienza di navigazione.
+[<img src="doc/Connections.png" width="500" alt="Connessioni">]()\
+La modalità Connections permette di visualizzare i progetti attraverso una mappa relazionale.
+Ogni progetto viene rappresentato da un pianeta con la sua immagine di anteprima. La disposizione non è casuale: i progetti con più tag in comune con il resto dell'archivio si trovano più vicini al centro, mentre quelli con meno legami stanno ai margini, creando gruppi tematici.
+A riposo tutti i pianeti hanno la stessa dimensione e i collegamenti tra i progetti che condividono almeno un tag sono mostrati come linee sottili.
+Al passaggio del mouse su un progetto i suoi collegamenti si mettono in evidenza e lungo ogni linea scorrono dei pallini luminosi, tanti quanti sono i tag condivisi con quel progetto. A destra compare l'anteprima del progetto.
+Al clic su un progetto questo viene selezionato: gli altri pianeti cambiano dimensione in base al numero di tag che condividono con il progetto selezionato (più tag in comune, più grande il pianeta) e restano attivi solo i progetti collegati. Passando sopra a uno di essi, un tooltip che segue il cursore indica quanti e quali tag condivide con il progetto selezionato ("Shares N tags with…").
+Il pannello di anteprima mostra immagine, titolo, autore, data, tag e descrizione, con due pulsanti: "Open Project" apre il progetto e "View in Project List" porta alla card dello stesso progetto nella lista.
 
-[<img src="doc/Connections.png" width="500" alt="Connessioni">]()
+Sulla sinistra si trova l'elenco dei tag, disposto in colonna e ordinato per frequenza. Accanto a ogni tag è indicato il numero di progetti che lo utilizzano, cioè quanti pianeti si accenderanno cliccandolo. Di default sono visibili i 10 tag più usati; il pulsante "+N more tags" espande la lista a tutti i tag dell'archivio, che diventa scorrevole (l'ultimo tag visibile è tagliato a metà per far capire che la lista continua).
+Selezionando un tag, i progetti che lo contengono restano accesi mentre gli altri si spengono e si raccolgono in basso. Il tag attivo mostra una "×" e cliccandolo di nuovo si toglie il filtro.
+Rispetto alla versione precedente l'elenco dei tag è fisso: prima, al clic su un tag, la lista si aggiornava mostrando i 10 tag più usati dai progetti di quella categoria, ora invece restano sempre tutti gli stessi tag, con il loro conteggio, e il pulsante "All tags" è stato sostituito dalla deselezione diretta del tag attivo.
+
+### Archivio (Project List)
+[<img src="doc/Project_List.png" width="500" alt="Lista Progetti">]()\
+La Project List presenta tutti i progetti sotto forma di archivio consultabile.
+La lista è stata ricostruita a card, disposte su una griglia (4 colonne su desktop, 3 e 2 su schermi più piccoli, 1 su mobile). Le card riprendono la stessa struttura dell'anteprima che compare in Connections, così l'utente ritrova le stesse informazioni nello stesso ordine passando da una modalità all'altra.
+Ogni card include:
+immagine di anteprima, titolo, autore, data di pubblicazione, tag, descrizione (scorrevole se troppo lunga), e i pulsanti "Open Project" e "View in Connections".
+L'utente può ordinare i progetti (Recent, Oldest, A–Z, Z–A) e cercarli per nome o autore.
+"View in Connections" apre la rete con il progetto già selezionato. Al contrario, arrivando da "View in Project List", la pagina scorre fino alla card del progetto e la evidenzia con una cornice, attenuando le altre card, finché non si clicca fuori, si preme Esc o si modifica la ricerca.
 
 
 ## Tecnologia usata
 ### Gestione
-Tutti i progetti dell'archivio sono raccolti in un dataset JSON. Ogni elemento contiene le informazioni necessarie per la visualizzazione e per la generazione delle connessioni tra i contenuti.
+Tutti i progetti dell'archivio sono raccolti in un dataset JSON (`data.json`). Ogni elemento contiene le informazioni necessarie per la visualizzazione e per la generazione delle connessioni tra i contenuti.
 ```JavaScript
 {
-  id: "spacesuit-evolution",
-  title: "Spacesuit Evolution",
-  author: "Davide Barattini",
-  year: "2026",
-  description:
-    "Interactive exploration of NASA spacesuits throughout different missions.",
-  image: "img/spacesuit.jpg",
-  tags: [
-    "spacesuits",
+  "titolo": "Project Moonbound",
+  "descrizione": "The project isn't just a game. Once all the challenges are completed...",
+  "immagine": [
+    "projectmoonbound_1.jpg",
+    "projectmoonbound_2.jpg"
+  ],
+  "url": "https://riccardovosti.github.io/projectmoonbound/",
+  "data": { "giorno": 1, "mese": 4, "anno": 2028 },
+  "autore": "Riccardo Vosti",
+  "tags": [
+    "game",
+    "historical-archives",
+    "apollo-program",
     "apollo",
-    "history",
-    "technology",
-    "exploration"
+    "2d"
   ]
 }
 ```
 I tag rappresentano l'elemento centrale del sistema, poiché vengono utilizzati sia per il filtraggio dei contenuti sia per la costruzione delle relazioni tra i progetti.
+Le immagini di anteprima sono state ottimizzate (file più leggeri) e per ogni progetto sono state aggiunte immagini alternative nella cartella `Preview/`.
+
+### Home e Connessioni
+Home e Connections sono la stessa pagina: un attributo `data-mode` sul `<body>` indica solo l'aspetto di partenza. Il passaggio da una modalità all'altra avviene nella pagina, rendendo il grafo interattivo senza ricrearlo.
+```JavaScript
+function activateConnections({ push = true } = {}) {
+  document.body.dataset.mode = "connections";
+  graph.setInteractive?.(true);   // da decorativo a interattivo
+  graph.revealAmbientLinks?.();   // i collegamenti compaiono con un fade
+  if (push) history.pushState({ nasa70Mode: "connections" }, "", "explore.html");
+  // dopo un breve ritardo il riquadro si apre fino allo stage di Connections
+}
+
+window.addEventListener("popstate", () => {
+  const wantConnections = /explore\.html/.test(location.pathname);
+  if (wantConnections) activateConnections({ push: false });
+  else deactivateConnections({ push: false });
+});
+```
+
+### Connessioni
+La rete viene generata automaticamente confrontando i tag condivisi tra i progetti presenti nell'archivio e viene disegnata con D3.js. Il numero di tag condivisi determina la forza della relazione tra due progetti: i progetti più affini tendono a posizionarsi vicini, mentre quelli meno correlati occupano aree più distanti della rete.
+Al clic su un progetto, ogni pianeta viene ridimensionato in base ai tag che condivide con quello selezionato:
+```JavaScript
+function applySelectionSizing(selId) {
+  const origin = currentNodes.find((n) => n.id === selId);
+  // conta i tag in comune con il progetto selezionato
+  for (const n of currentNodes) {
+    const c = sharedTagCount(origin, n);
+    counts.set(n.id, c);
+    if (c > maxCount) maxCount = c;
+  }
+  // più tag in comune = pianeta più grande
+  for (const n of currentNodes) {
+    const norm = maxCount > 0 ? (counts.get(n.id) || 0) / maxCount : 0;
+    n._selSizeFactor =
+      SELECTION_SIZE_MIN_FACTOR + norm * (SELECTION_SIZE_MAX_FACTOR - SELECTION_SIZE_MIN_FACTOR);
+  }
+  transitionNodeSizes(SELECTION_SIZE_TRANSITION_MS);
+}
+```
+L'elenco dei tag non dipende più dal tag selezionato: contiene sempre tutti i tag dell'archivio, ognuno con il numero di progetti che lo usano.
+```JavaScript
+function tagsForFilterBar() {
+  return legendTagsTopFromNodes(fullModel.nodes, Infinity);
+}
+```
 
 ### Archivio
-La pagina principale viene costruita dinamicamente a partire dal dataset. Per ogni progetto viene generata una card contenente le principali informazioni e i relativi tag.
+La Project List viene costruita dinamicamente a partire dal dataset. Per ogni progetto viene generata una card con le stesse informazioni dell'anteprima in Connections.
 ```JavaScript
-projects.forEach(project => {
-  const card = document.createElement("article");
-  card.className = "project-card";
-
-  card.innerHTML = `
-    <img src="${project.image}" alt="${project.title}">
-    <h3>${project.title}</h3>
-    <p>${project.author}</p>
-    <p>${project.description}</p>
-    <div class="tags">
-      ${project.tags.map(tag =>
-        `<span>${tag}</span>`
-      ).join("")}
-    </div>
-  `;
-
-  archiveGrid.appendChild(card);
-});
+<li class="explore-card" id="proj-${node.id}">
+  ${heroHtml}
+  <h2 class="explore-card__title">${node.titolo}</h2>
+  <p class="explore-card__author">${node.autore} · ${published}</p>
+  ${cardTagsHtml(node)}
+  <div class="explore-card__descWrap">
+    <p class="explore-card__desc">${node.descrizione}</p>
+  </div>
+  <div class="explore-card__actions">
+    <a href="${node.url}">Open Project</a>
+    <a href="explore.html?focus=${node.id}">View in Connections</a>
+  </div>
+</li>
 ```
 Questo approccio permette di aggiornare facilmente l'archivio aggiungendo nuovi elementi al dataset senza intervenire sulla struttura dell'interfaccia.
 
-### Connessioni
-La modalità Explore genera automaticamente una rete di relazioni confrontando i tag condivisi tra i progetti presenti nell'archivio.
-```JavaScript
-const links = [];
 
-projects.forEach(source => {
-  projects.forEach(target => {
-
-    if (source.id === target.id) return;
-
-    const sharedTags = source.tags.filter(tag =>
-      target.tags.includes(tag)
-    );
-
-    if (sharedTags.length > 0) {
-      links.push({
-        source: source.id,
-        target: target.id,
-        weight: sharedTags.length
-      });
-    }
-
-  });
-});
-```
-Il numero di tag condivisi determina la forza della relazione tra due progetti. Queste informazioni vengono successivamente utilizzate da D3.js per costruire una visualizzazione relazionale in cui i progetti più affini tendono a posizionarsi vicini, mentre quelli meno correlati occupano aree più distanti della rete.
 ## Target e contesto d’uso
 Il progetto è rivolto a:
 - pubblico generalista;
 - studenti;
 - appassionati di spazio.
 
-Il contesto principale è la navigazione web, che consente di esplorare contemporaneamente archivio e rete di connessioni.
+Il contesto principale è la navigazione web, che consente di esplorare contemporaneamente archivio e rete di connessioni. Il sito è responsive: su mobile l'elenco dei tag si sposta in basso e l'anteprima del progetto compare in un pannello dal fondo dello schermo.
 L'esperienza è pensata come esplorazione libera e come strumento per favorire la scoperta di relazioni tra contenuti appartenenti allo stesso ecosistema informativo.
